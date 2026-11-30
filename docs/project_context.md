@@ -14,7 +14,7 @@ The broader model set, including DLinear, iTransformer, TiDE, TimeXer, and
 recent patch/fusion baselines, provides context for how the PatchTST-family
 comparison sits among other forecasting pipelines.
 
-## Public naming
+## Model naming
 
 The public names are `PFB-Direct` and `PFB-Projected`. Both models use
 Transformer encoders over time-series patch tokens and are trained directly on
@@ -23,7 +23,7 @@ forecasting data.
 ## Reproducibility boundary
 
 The repository tracks code, experiment runners, compact tabular summaries, and
-current figure assets. Large generated artifacts are not tracked in git:
+figures. Keep the following data and run artifacts in local storage:
 
 - datasets;
 - checkpoints;

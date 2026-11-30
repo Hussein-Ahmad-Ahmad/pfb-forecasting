@@ -6,7 +6,7 @@ Experiments use `run.py` as the common training and evaluation entry point:
 python .\run.py --task_name long_term_forecast --is_training 1 ...
 ```
 
-Date-free runners are stored under `experiments/`.
+Experiment runners are stored under `experiments/`.
 
 ## Core commands
 

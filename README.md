@@ -38,7 +38,7 @@ representation to the forecasting horizon.
 |-- data_provider/            # dataset loaders
 |-- layers/                   # shared neural-network layers
 |-- utils/                    # metrics and training utilities
-|-- experiments/              # date-free experiment runners
+|-- experiments/              # experiment runners
 |-- analysis/                 # notes for analysis workflow locations
 |-- figures/                  # figure assets used by the current study
 `-- results_summary/          # compact CSV summaries with run-hardware labels
