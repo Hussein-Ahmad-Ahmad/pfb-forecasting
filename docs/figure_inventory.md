@@ -1,6 +1,6 @@
 # Figure inventory
 
-Current figure assets are stored under `figures/`.
+Figures are stored under `figures/`.
 
 | File | Purpose |
 |---|---|
@@ -22,5 +22,3 @@ Current figure assets are stored under `figures/`.
 | `seed_dispersion.png` | Seed-to-seed forecast dispersion example. |
 | `forecast_step_error.png` | Forecast-step error profile. |
 | `weather_variable_error.png` | Weather per-variable diagnostic. |
-
-Only these figure assets are part of the current public package.

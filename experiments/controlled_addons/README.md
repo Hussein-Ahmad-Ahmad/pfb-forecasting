@@ -1,8 +1,7 @@
 # Prospective controlled add-on studies
 
-These runners are isolated from historical experiments. They do not alter model
-files, previous results, manuscripts, figures, or the completed full-P1 queue.
-No training starts without `--execute`. Default plans are:
+These runners implement the projected-fusion controls, validation-only model
+selection, and paired normalization studies. Use `--execute` to start training.
 
 | Study | Frozen default scope | Training runs |
 |---|---|---:|
@@ -11,8 +10,8 @@ No training starts without `--execute`. Default plans are:
 | Locked HPO testing | One validation winner per dataset/family; seeds 2021–2025 | 210 |
 | Paired normalization | ETTh2, ETTm2, Exchange, Weather; four models; ON/OFF; five seeds | 160 |
 
-This is a prospective supplement, not an externally registered preregistration.
-The three-dataset attribution study cannot establish a universal mechanism.
+The run plans were specified before training and have no external registration.
+The attribution estimates apply to the three datasets and configurations tested.
 
 ## Projected design
 
@@ -66,13 +65,11 @@ seeds. Locking refuses any missing candidate or previously touched test split.
 Allocated RTX4090 wall hours, actual configurations, validation scores, best
 epochs, software versions and final test results are saved.
 
-Historical scalar metrics are NOT automatically imported: the new protocol
-uses element-weighted validation MSE, a separate seeded data-shuffle generator,
-and complete source/data fingerprints. The previous engine averaged batch MSEs.
-`legacy_reuse_audit.csv` identifies candidate overlaps and explains why automatic
-reuse is unsafe. This avoids presenting nonidentical runs as paired controls.
-Exact verified completions of the new frozen plan are always reused on resume;
-interrupted attempts remain recoverable. No historical experiment is deleted.
+The protocol uses element-weighted validation MSE, a separate seeded generator
+for data shuffling, and source and data fingerprints. The earlier protocol
+averaged batch MSEs. `legacy_reuse_audit.csv` records candidate overlaps and the
+criteria for reusing metrics. Resuming a plan reuses completed runs whose
+records match that plan.
 
 ## Normalization intervention
 
@@ -84,19 +81,19 @@ configuration, initialization, data splits, batch order and seed within ON/OFF
 pairs. The training-split StandardScaler remains ON in both conditions; output
 metrics remain in that training-standardized scale, not physical units.
 
-## Run commands (PowerShell, from any current directory)
+## Run commands (PowerShell, from the repository root)
 
 ```powershell
-$py = 'C:\Users\lab\AppData\Local\Programs\Python\Python312\python.exe'
-$runner = 'D:\Hussein-Files\PFB\pfb-forecasting\scripts\paper\run_controlled_addons.py'
+$py = (Get-Command python -CommandType Application).Source
+$runner = '.\scripts\paper\run_controlled_addons.py'
 
-# Inspect the default plan and profiles; NO training.
+# Inspect the default plan and compute profiles.
 & $py -u -X utf8 $runner projected --plan-only
 
-# First real experiment. Repeating it safely resumes verified results.
+# Run the projected-fusion controls.
 & $py -u -X utf8 $runner projected --execute --skip-completed --python $py
 
-# Later: validation selection, freeze winners, then independent testing.
+# Select on validation data, lock configurations, and evaluate the test cohort.
 & $py -u -X utf8 $runner hpo-select --execute --skip-completed --python $py
 & $py -u -X utf8 $runner hpo-lock
 & $py -u -X utf8 $runner hpo-test --execute --skip-completed --python $py
@@ -104,7 +101,7 @@ $runner = 'D:\Hussein-Files\PFB\pfb-forecasting\scripts\paper\run_controlled_add
 # Paired normalization control.
 & $py -u -X utf8 $runner preprocessing --execute --skip-completed --python $py
 
-# Numerical summaries only, after the corresponding complete grid.
+# Summarize completed studies.
 & $py -u -X utf8 $runner analyze --study projected
 & $py -u -X utf8 $runner analyze --study hpo
 & $py -u -X utf8 $runner analyze --study preprocessing
@@ -139,6 +136,5 @@ An HPO test plan cannot be built before selection is completed and locked.
 CPU-only verification (synthetic tensors/temporary fixtures, not experiment runs):
 
 ```powershell
-Set-Location 'D:\Hussein-Files\PFB\pfb-forecasting'
 & $py -X utf8 -m unittest experiments.controlled_addons.test_controls -v
 ```

@@ -19,9 +19,9 @@ comparison remains PFB versus PatchTST-family controls.
 ## Main folders
 
 - `models/`: model definitions and controls.
-- `experiments/`: date-free experiment runners.
-- `analysis/`: notes for analysis workflow locations.
-- `figures/`: current figure assets.
+- `experiments/`: experiment runners.
+- `analysis/`: analysis utilities and documentation.
+- `figures/`: architecture and result figures.
 - `results_summary/`: compact result summaries with run-hardware labels.
 
 Large raw outputs are kept outside git: `data/`, `checkpoints/`, `results/`,

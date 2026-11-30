@@ -1,8 +1,7 @@
 # Experiment runners
 
-This folder contains date-free runners for the current PFB forecasting package.
-Raw outputs are written to the usual local artifact folders and are not tracked
-in git:
+Use these runners to train and evaluate forecasting models. They write raw
+outputs to these local directories:
 
 - `results/`
 - `checkpoints/`

@@ -1,4 +1,4 @@
 # Figure assets
 
-This folder contains only the current study figures used by the public package.
-Older exploratory plots and intermediate visuals are intentionally excluded.
+Architecture diagrams and results for the forecasting experiments. See the
+[figure inventory](../docs/figure_inventory.md) for descriptions.
